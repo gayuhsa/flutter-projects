@@ -41,25 +41,41 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
-            child: TextButton(
-              onPressed: () {
-                refreshDice();
-              },
-              child: Image(
-                image: AssetImage("images/dice$diceNumber1.png"),
+          Row(
+            children: [
+              Expanded(
+                child: TextButton(
+                  onPressed: () {
+                    refreshDice();
+                  },
+                  child: Image(
+                    image: AssetImage("images/dice$diceNumber1.png"),
+                  ),
+                ),
               ),
-            ),
+              Expanded(
+                child: TextButton(
+                  onPressed: () {
+                    refreshDice();
+                  },
+                  child: Image(
+                    image: AssetImage("images/dice$diceNumber2.png"),
+                  ),
+                ),
+              ),
+            ],
           ),
-          Expanded(
-            child: TextButton(
-              onPressed: () {
-                refreshDice();
-              },
-              child: Image(
-                image: AssetImage("images/dice$diceNumber2.png"),
+          Container(
+            margin: EdgeInsets.all(16),
+            child: Text(
+              "Total: ${diceNumber1 + diceNumber2}",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ),
